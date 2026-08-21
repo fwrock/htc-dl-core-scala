@@ -3,10 +3,8 @@ package com.htc.dtl.integration
 import com.htc.dtl.{HtcDtl, HtcModelBuilder, HtcUtils}
 import com.htc.dtl.model.*
 import com.htc.dtl.codegen.HtcActorGenerator
-import com.htc.dtl.runtime.*
 import scala.collection.mutable
 
-// Mock HTC simulator classes for demonstration
 case class MockProperties(
   entityId: String,
   resourceId: String,
@@ -31,7 +29,6 @@ object HtcIntegrationExample:
   def generateActorFromFile(): Unit =
     println("=== Generating Actor from HTCDL File ===")
     
-    // 1. Parse the HTCDL model
     val modelPath = "src/main/resources/examples/car-model.htcdl.json"
     val model = HtcDtl.parseFile(modelPath) match
       case Right(m) => m
@@ -39,18 +36,16 @@ object HtcIntegrationExample:
         println(s"Failed to parse model: $error")
         return
     
-    // 2. Generate actor code
     val actorCode = HtcActorGenerator.generateActor(
       model, 
       packageName = "org.interscity.htc.examples.generated"
     )
     
-    // 3. Save generated actor to file
     val outputPath = "target/generated-sources/IntelligentSimulatedCarActor.scala"
     HtcActorGenerator.generateActorFile(modelPath, outputPath)
     
-    println(s"✅ Actor generated and saved to: $outputPath")
-    println(s"📊 Model statistics:")
+    println(s"Actor generated and saved to: $outputPath")
+    println(s"Model statistics:")
     val stats = HtcDtl.analyze(model)
     println(s"   - Commands: ${stats.commandCount}")
     println(s"   - Events: ${stats.eventCount}")
@@ -62,18 +57,15 @@ object HtcIntegrationExample:
   def createModelAndGenerateActor(): Unit =
     println("\n=== Creating Model and Generating Actor ===")
     
-    // 1. Create a smart thermostat model programmatically
     val thermostatModel = HtcModelBuilder("dtmi:htc:hvac:thermostat;1", "Smart Thermostat", "An intelligent thermostat for HVAC control")
       .withVersion("1.0.0", Some("Initial smart thermostat model"))
       
-      // Properties (state)
       .addProperty(HtcUtils.property("currentTemperature", "double", unit = Some("celsius")))
       .addProperty(HtcUtils.property("targetTemperature", "double", unit = Some("celsius")))
       .addProperty(HtcUtils.property("isHeating", "boolean"))
       .addProperty(HtcUtils.property("isCooling", "boolean"))
-      .addProperty(HtcUtils.property("operationMode", "string")) // heating, cooling, auto, off
+      .addProperty(HtcUtils.property("operationMode", "string"))
       
-      // Telemetry
       .addTelemetry(Telemetry(
         name = "temperatureReading",
         schema = io.circe.Json.fromString("double"),
@@ -109,14 +101,12 @@ object HtcIntegrationExample:
       .addCommand(HtcUtils.command("setMode", IntentType.Control, ExecutionMode.Sync))
       .addCommand(HtcUtils.command("getStatus", IntentType.Query, ExecutionMode.Sync))
       
-      // Events
       .addEvent(HtcUtils.event("targetReached"))
       .addEvent(HtcUtils.event("heatingStarted"))
       .addEvent(HtcUtils.event("coolingStarted"))
       .addEvent(HtcUtils.event("systemIdle"))
       .addEvent(HtcUtils.event("temperatureAlert"))
       
-      // State Machine
       .withStateMachine(StateMachine(
         initialState = "Idle",
         states = List(
@@ -136,7 +126,6 @@ object HtcIntegrationExample:
         )
       ))
       
-      // Rules
       .addRule(Rule(
         name = "StartHeatingRule",
         condition = "properties.currentTemperature < properties.targetTemperature - 1.0 && properties.operationMode == 'heating'",
@@ -160,21 +149,18 @@ object HtcIntegrationExample:
       
       .build()
 
-    // 2. Validate the model
     HtcDtl.validate(thermostatModel) match
-      case Right(_) => println("✅ Thermostat model is valid!")
+      case Right(_) => println("Thermostat model is valid!")
       case Left(errors) =>
-        println("❌ Model validation failed:")
+        println("Model validation failed:")
         errors.foreach(println)
         return
 
-    // 3. Generate actor code
     val actorCode = HtcActorGenerator.generateActor(
       thermostatModel,
       packageName = "org.interscity.htc.examples.generated"
     )
     
-    // 4. Save the model and actor
     import java.io.PrintWriter
     import java.io.File
     import io.circe.syntax.*
@@ -189,9 +175,9 @@ object HtcIntegrationExample:
     val actorOutputPath = "target/generated-sources/SmartThermostatActor.scala"
     HtcActorGenerator.generateActorFile("target/generated-models/thermostat-model.htcdl.json", actorOutputPath)
     
-    println(s"✅ Thermostat model and actor generated!")
-    println(s"📄 Model saved to: target/generated-models/thermostat-model.htcdl.json")
-    println(s"🎭 Actor saved to: $actorOutputPath")
+    println(s"Thermostat model and actor generated!")
+    println(s"Model saved to: target/generated-models/thermostat-model.htcdl.json")
+    println(s"Actor saved to: $actorOutputPath")
 
   /**
    * Example 3: Simulate integration with HTC simulator
@@ -199,19 +185,16 @@ object HtcIntegrationExample:
   def simulateHtcIntegration(): Unit =
     println("\n=== Simulating HTC Integration ===")
     
-    // Create mock properties (in real scenario, these come from HTC simulator)
     val properties = createMockProperties()
     
-    // Show how the generated actor would be used
-    println("🔄 Simulation steps:")
+    println("Simulation steps:")
     println("1. HTC Simulator loads HTCDL model")
     println("2. Actor class is generated (or loaded from cache)")
     println("3. Actor instance is created with Properties")
     println("4. Actor is registered with time manager")
     println("5. Simulation begins...")
     
-    // Example of command handling
-    println("\n📡 Command Processing Example:")
+    println("\nCommand Processing Example:")
     println("Command: setTargetTemperature(22.5)")
     println("→ Actor receives ActorInteractionEvent")
     println("→ handleSetTargetTemperature() is called")
@@ -220,7 +203,7 @@ object HtcIntegrationExample:
     println("→ Telemetry updated: hvacStatus")
     
     // Example of spontaneous behavior
-    println("\n⚡ Spontaneous Behavior Example:")
+    println("\nSpontaneous Behavior Example:")
     println("Tick: 1000")
     println("→ Rules engine evaluates conditions")
     println("→ Temperature reached target: targetReached event")
@@ -233,20 +216,13 @@ object HtcIntegrationExample:
   def generateActorsFromDirectory(): Unit =
     println("\n=== Batch Actor Generation ===")
     
-    // This would scan a directory for *.htcdl.json files and generate actors
     val modelDirectory = "src/main/resources/examples/"
     val outputDirectory = "target/generated-sources/"
     
-    println(s"📁 Scanning directory: $modelDirectory")
-    println(s"🎯 Output directory: $outputDirectory")
+    println(s"Scanning directory: $modelDirectory")
+    println(s"Output directory: $outputDirectory")
     
-    // In a real implementation, this would:
-    // 1. Find all *.htcdl.json files
-    // 2. Parse each model
-    // 3. Generate corresponding actor class
-    // 4. Create a registry/factory for actor creation
-    
-    println("✅ Batch generation would process:")
+    println("Batch generation would process:")
     println("   - car-model.htcdl.json → IntelligentSimulatedCarActor.scala")
     println("   - drone-model.htcdl.json → AutonomousDroneActor.scala")
     println("   - sensor-model.htcdl.json → SmartSensorActor.scala")
@@ -257,7 +233,6 @@ object HtcIntegrationExample:
   def runtimeActorConfiguration(): Unit =
     println("\n=== Runtime Actor Configuration ===")
     
-    // Show how actors would be configured at runtime
     val runtimeConfig = Map(
       "telemetry.emission.interval" -> "5000",
       "rules.evaluation.enabled" -> "true", 
@@ -265,12 +240,12 @@ object HtcIntegrationExample:
       "logging.level" -> "DEBUG"
     )
     
-    println("⚙️ Runtime Configuration:")
+    println("⚙Runtime Configuration:")
     runtimeConfig.foreach { case (key, value) =>
       println(s"   $key = $value")
     }
     
-    println("\n🔧 Actor Customization Points:")
+    println("\nActor Customization Points:")
     println("   - Override actModelSpontaneous() for custom logic")
     println("   - Override actModelInteraction() for custom commands")  
     println("   - Override actModelTimeStep() for time-stepped behavior")
@@ -278,7 +253,6 @@ object HtcIntegrationExample:
     println("   - Add custom rules and conditions")
 
   private def createMockProperties(): MockProperties =
-    // This is a simplified mock - real Properties would come from HTC simulator
     MockProperties(
       entityId = "thermostat-001",
       resourceId = "building-a-floor-1",
@@ -295,7 +269,7 @@ object HtcIntegrationExample:
    * Run all examples
    */
   def main(args: Array[String]): Unit =
-    println("🚀 HTC Digital Twin Language - Integration Examples")
+    println("HTC Digital Twin Language - Integration Examples")
     println("=" * 60)
     
     try
@@ -305,8 +279,8 @@ object HtcIntegrationExample:
       generateActorsFromDirectory()
       runtimeActorConfiguration()
       
-      println("\n🎉 All integration examples completed successfully!")
-      println("\n📚 Next Steps:")
+      println("\nAll integration examples completed successfully!")
+      println("\nNext Steps:")
       println("1. Add generated actors to your HTC simulator project")
       println("2. Configure the actor registry in your application")
       println("3. Set up model file scanning and actor generation pipeline")
@@ -315,5 +289,5 @@ object HtcIntegrationExample:
       
     catch
       case ex: Exception =>
-        println(s"\n💥 Error during integration examples: ${ex.getMessage}")
+        println(s"\nError during integration examples: ${ex.getMessage}")
         ex.printStackTrace()

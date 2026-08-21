@@ -17,28 +17,23 @@ enum ValidationError:
 
 type ValidationResult[T] = ValidatedNel[ValidationError, T]
 
-// Validator trait
 trait Validator[T]:
   def validate(model: T): ValidationResult[T]
 
-// Core validation functions
 object Validators:
   
-  // DTMI validation
   def validateDtmi(dtmi: String): ValidationResult[String] =
     val dtmiPattern = """^dtmi:[a-zA-Z][a-zA-Z0-9_]*(?::[a-zA-Z][a-zA-Z0-9_]*)*;[1-9][0-9]*(?:\.[0-9]+)*$""".r
     dtmiPattern.findFirstIn(dtmi) match
       case Some(_) => dtmi.validNel
       case None => ValidationError.InvalidDtmi(dtmi, "DTMI format is invalid").invalidNel
 
-  // Context validation
   def validateContext(actualContext: String, expectedContext: String = "dtmi:htc:context;1"): ValidationResult[String] =
     if actualContext == expectedContext then
       actualContext.validNel
     else
       ValidationError.InvalidContext(expectedContext, actualContext).invalidNel
 
-  // Check for duplicate names in a collection
   def checkDuplicateNames[T](items: List[T], getName: T => String, elementType: String): ValidationResult[List[T]] =
     val names = items.map(getName)
     val duplicates = names.groupBy(identity).filter(_._2.size > 1).keys.toList
@@ -49,7 +44,6 @@ object Validators:
       duplicates.map(name => ValidationError.DuplicateName(elementType, name)).toNel
         .fold(items.validNel)(_.invalid)
 
-  // Reference validation helpers
   def validateReference(
     referenceName: String,
     availableNames: List[String], 
@@ -61,7 +55,6 @@ object Validators:
     else
       ValidationError.InvalidReference(elementType, referenceName, referencedType, referenceName).invalidNel
 
-// Main model validator
 given Validator[HtcModel] = new Validator[HtcModel]:
   
   def validate(model: HtcModel): ValidationResult[HtcModel] =
@@ -102,17 +95,14 @@ given Validator[HtcModel] = new Validator[HtcModel]:
     val stateNames = model.stateMachine.map(_.states.map(_.name)).getOrElse(List.empty)
     
     val validations = List(
-      // Check for duplicate names within each collection
       Validators.checkDuplicateNames(model.properties.getOrElse(List.empty), _.name, "Property"),
       Validators.checkDuplicateNames(model.telemetry.getOrElse(List.empty), _.name, "Telemetry"),
       Validators.checkDuplicateNames(model.commands.getOrElse(List.empty), _.name, "Command"),
       Validators.checkDuplicateNames(model.events.getOrElse(List.empty), _.name, "Event"),
       
-      // Validate state machine references
       model.stateMachine.map(validateStateMachineReferences(_, commandNames, eventNames, stateNames))
         .getOrElse(().validNel),
         
-      // Validate completion events references
       validateCompletionEventReferences(model.commands.getOrElse(List.empty), eventNames)
     )
     
@@ -125,10 +115,8 @@ given Validator[HtcModel] = new Validator[HtcModel]:
     stateNames: List[String]
   ): ValidationResult[Unit] =
     val validations = List(
-      // Validate initial state exists
       Validators.validateReference(stateMachine.initialState, stateNames, "StateMachine", "State"),
       
-      // Validate all transitions
       stateMachine.transitions.map(validateTransition(_, commandNames, eventNames, stateNames)).sequence
     )
     
@@ -141,11 +129,9 @@ given Validator[HtcModel] = new Validator[HtcModel]:
     stateNames: List[String]
   ): ValidationResult[Unit] =
     val validations = List(
-      // Validate from/to states exist
       Validators.validateReference(transition.from, stateNames, "Transition", "State"),
       Validators.validateReference(transition.to, stateNames, "Transition", "State"),
       
-      // Validate trigger references
       validateTrigger(transition.trigger, commandNames, eventNames)
     )
     
@@ -199,7 +185,6 @@ given Validator[HtcModel] = new Validator[HtcModel]:
     model.stateMachine.map { stateMachine =>
       val stateNames = stateMachine.states.map(_.name)
       
-      // Check for duplicate state names and validate initial state
       val validations = List(
         Validators.checkDuplicateNames(stateMachine.states, _.name, "State").map(_ => ()),
         Validators.validateReference(stateMachine.initialState, stateNames, "StateMachine", "State").map(_ => ()),
@@ -214,7 +199,6 @@ given Validator[HtcModel] = new Validator[HtcModel]:
     val reachableStates = collection.mutable.Set(stateMachine.initialState)
     val allStates = stateMachine.states.map(_.name).toSet
     
-    // Simple reachability check using fixed-point iteration
     var changed = true
     while changed do
       changed = false
@@ -230,10 +214,7 @@ given Validator[HtcModel] = new Validator[HtcModel]:
       ().validNel
 
   private def validateSemantics(model: HtcModel): ValidationResult[Unit] =
-    // Additional semantic validations can be added here
-    // For example: ensuring physics values are positive, AI model URIs are valid, etc.
     ().validNel
 
-// Extension methods for easy validation
 extension (model: HtcModel)
   def validate: ValidationResult[HtcModel] = summon[Validator[HtcModel]].validate(model)

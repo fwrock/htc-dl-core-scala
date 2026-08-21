@@ -249,11 +249,9 @@ object HtcUtils:
   def aiModel(name: String, purpose: String, modelUri: String): AiModel =
     AiModel(name, purpose, modelUri)
 
-// Exception types for better error handling
 class HtcParseException(message: String, cause: Throwable = null) extends Exception(message, cause)
 class HtcValidationException(val errors: List[ValidationError]) extends Exception(ErrorFormatter.formatParseError(ParseError.ValidationErrors(errors)))
 
-// Extension methods for better usability
 extension (parseResult: ParseResult[HtcModel])
   def toTry: scala.util.Try[HtcModel] = parseResult match
     case Right(model) => scala.util.Success(model)

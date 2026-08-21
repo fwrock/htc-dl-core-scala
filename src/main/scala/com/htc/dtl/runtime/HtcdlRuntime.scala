@@ -1,9 +1,7 @@
 package com.htc.dtl.runtime
 
-import com.htc.dtl.model.{StateMachine, Transition}
 import scala.collection.mutable
 
-// Mock type for demonstration (would be provided by HTC simulator)
 type Tick = Long
 
 /**
@@ -37,7 +35,6 @@ object StateMachineConfig:
 class StateMachineManager(config: StateMachineConfig):
   private val transitionMap = mutable.Map[String, List[(String, String)]]()
   
-  // Build transition lookup table
   config.transitions.foreach { case (from, to, trigger) =>
     val existing = transitionMap.getOrElse(from, List.empty)
     transitionMap(from) = (to, trigger) :: existing
@@ -57,13 +54,9 @@ class StateMachineManager(config: StateMachineConfig):
     transitionMap.get(from).exists(_.exists(_._1 == to))
   
   def processTick(tick: Tick, state: HtcdlState): Unit =
-    // Process any time-based state transitions
-    // This can be extended based on model requirements
     ()
   
   def processTimeStep(tick: Tick, state: HtcdlState): Unit =
-    // Process time-stepped state transitions
-    // This can be extended based on model requirements
     ()
 
 /**
@@ -169,10 +162,8 @@ object HtcdlActorFactory:
    */
   def createFromModel(
     modelPath: String, 
-    properties: Any  // Would be org.interscity.htc.core.entity.actor.properties.Properties
-  ): Any =  // Would return org.interscity.htc.core.actor.BaseActor[_]
-    // This would use reflection or a registry to create the appropriate actor
-    // based on the model type
+    properties: Any 
+  ): Any =
     println(s"Creating actor from model at $modelPath")
     "MockActorInstance"
   

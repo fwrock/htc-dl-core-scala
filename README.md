@@ -6,7 +6,7 @@
 
 A comprehensive Scala 3 library for parsing, validating, and code generation from HTCDL (HTC Digital Twin Language) models.
 
-## 🚀 Overview
+## Overview
 
 HTCDL Core Library is the reference implementation and "compiler" for the HTC Digital Twin Language, providing:
 
@@ -18,7 +18,7 @@ HTCDL Core Library is the reference implementation and "compiler" for the HTC Di
 
 This library serves as the foundation for the HTC simulator ecosystem and digital twin applications.
 
-## 📦 Features
+## Features
 
 - **Robust Parsing**: JSON to Scala case classes conversion using Circe
 - **Comprehensive Validation**: Reference, structure and semantic verification
@@ -27,7 +27,7 @@ This library serves as the foundation for the HTC simulator ecosystem and digita
 - **Builder Pattern**: Programmatic HTCDL model creation
 - **Extensibility**: Modular architecture for future extensions
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 com.htc.dtl/
@@ -37,7 +37,7 @@ com.htc.dtl/
 └── HtcDtl.scala    # Main API
 ```
 
-## 📖 Basic Usage
+## Basic Usage
 
 ### Parsing a model
 
@@ -118,7 +118,7 @@ import com.htc.dtl.parser.ModelSerializer
 ModelSerializer.writeToFile(model, "output.htcdl.json")
 ```
 
-## 🔍 Validation System
+## Validation System
 
 The library includes a robust validation system that checks:
 
@@ -153,7 +153,7 @@ val errors = List(
 errors.foreach(error => println(ErrorFormatter.formatValidationError(error)))
 ```
 
-## 🧪 Testing
+## Testing
 
 ```bash
 sbt test
@@ -166,7 +166,7 @@ Tests cover:
 - Serialization/deserialization
 - Model analysis
 
-## 📊 Model Metrics
+## Model Metrics
 
 The library offers automatic analysis:
 
@@ -187,7 +187,7 @@ case class ModelStatistics(
 )
 ```
 
-## � Installation
+## Installation
 
 ### Maven Central (Coming Soon)
 
@@ -210,7 +210,7 @@ Then in your project:
 libraryDependencies += "io.github.fwrock" %% "htc-dl" % "0.1.0"
 ```
 
-## � Actor Code Generation
+## Actor Code Generation
 
 Generate HTC simulator-compatible actors from HTCDL models:
 
@@ -238,7 +238,7 @@ Generated actors include:
 - ✅ Rules engine integration
 - ✅ Full compatibility with HTC simulator's `BaseActor`
 
-## 🎯 Use Cases
+## Use Cases
 
 - **Digital Twin Modeling**: Define behavior of IoT devices, vehicles, sensors
 - **Simulation**: Generate actors for distributed simulations
@@ -246,28 +246,28 @@ Generated actors include:
 - **Validation**: Ensure model correctness before deployment
 - **Documentation**: Analyze and document digital twin architectures
 
-## 📊 Project Statistics
-
-- **Lines of Code**: ~1,500 Scala
-- **Test Coverage**: 15 tests (100% passing)
-- **Validation Rules**: 17+ semantic checks
-- **Examples**: 2 complete HTCDL models included
-
-## 📝 Examples
+## Examples
 
 Complete examples available:
 - `src/main/resources/examples/car-model.htcdl.json` - Autonomous vehicle
 - `src/main/scala/com/htc/dtl/integration/HtcIntegrationExample.scala` - Complete workflow
 
-## 📚 Documentation
+## Documentation
 
-- **[Publishing Guide](PUBLISHING_GUIDE.md)** - How to publish this library
-- **[Quick Start](QUICK_START.md)** - Get started in 5 minutes
-- **[Project Summary](PROJECT_SUMMARY.md)** - Complete project documentation
-- **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)** - Technical details
+- **[Quick Start](docs/QUICK_START.md)** - Get started in 5 minutes
+- **[Project Summary](docs/PROJECT_SUMMARY.md)** - Complete project documentation
+- **[Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)** - Technical details
+- **[Publishing Guide](docs/PUBLISHING_GUIDE.md)** - How to publish this library
+- **[Publishing Options](docs/PUBLISHING_OPTIONS.md)** - Comparison of publishing routes
+- **[Como Publicar](docs/COMO_PUBLICAR.md)** - Guia de publicação em português
+- **[Central Portal Setup](docs/CENTRAL_PORTAL_SETUP.md)** - Sonatype Central Portal credentials/setup
+- **[Scaladex Publishing](docs/SCALADEX_PUBLISHING.md)** - Getting listed on Scaladex
+- **[SBT Commands](docs/SBT_COMMANDS.md)** - Common sbt command reference
+- **[Workflows Guide](docs/WORKFLOWS_GUIDE.md)** - CI/CD workflow reference
+- **[Known Gaps](docs/KNOWN_GAPS.md)** - Honest audit: what's documented vs. what's actually implemented/tested
 - **[Changelog](CHANGELOG.md)** - Version history
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please ensure:
 - All tests pass (`sbt test`)
@@ -275,11 +275,11 @@ Contributions are welcome! Please ensure:
 - New features include tests
 - Documentation is updated
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🔗 Links
+## Links
 
 - **Repository**: https://github.com/fwrock/htc-dl
 - **Issues**: https://github.com/fwrock/htc-dl/issues

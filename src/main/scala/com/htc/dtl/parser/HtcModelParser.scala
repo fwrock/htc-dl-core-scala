@@ -11,7 +11,6 @@ import java.nio.file.{Files, Path, Paths}
 import java.nio.charset.StandardCharsets
 import scala.util.{Try, Success, Failure}
 
-// Parse error types
 enum ParseError:
   case FileNotFound(path: String)
   case InvalidJson(message: String)
@@ -21,7 +20,6 @@ enum ParseError:
 
 type ParseResult[T] = Either[ParseError, T]
 
-// Main parser class
 class HtcModelParser:
   
   def parseFromString(jsonString: String): ParseResult[HtcModel] =
@@ -54,12 +52,10 @@ class HtcModelParser:
       case cats.data.Validated.Invalid(errors) => 
         Left(ParseError.ValidationErrors(errors.toList))
 
-// Companion object with utility methods
 object HtcModelParser:
   
   def apply(): HtcModelParser = new HtcModelParser()
   
-  // Convenience methods
   def parseString(jsonString: String): ParseResult[HtcModel] =
     HtcModelParser().parseFromString(jsonString)
     
@@ -69,7 +65,6 @@ object HtcModelParser:
   def parsePath(path: Path): ParseResult[HtcModel] =
     HtcModelParser().parseFromPath(path)
 
-// Error formatting utilities
 object ErrorFormatter:
   
   def formatParseError(error: ParseError): String = error match
@@ -114,7 +109,6 @@ object ErrorFormatter:
     case ValidationError.CircularReference(path) =>
       s"Circular reference detected: ${path.mkString(" -> ")}"
 
-// Result extensions for better usability
 extension [T](result: ParseResult[T])
   def getOrThrow: T = result match
     case Right(value) => value
@@ -124,7 +118,6 @@ extension [T](result: ParseResult[T])
     case Left(error) => println(ErrorFormatter.formatParseError(error))
     case Right(_) => ()
 
-// Model serialization utilities
 object ModelSerializer:
   
   def toJson(model: HtcModel): String =
@@ -143,7 +136,6 @@ object ModelSerializer:
       Files.writeString(Paths.get(filePath), content, StandardCharsets.UTF_8)
     }
 
-// Schema utilities
 object SchemaUtils:
   
   def extractSchemaIds(model: HtcModel): List[String] =
@@ -167,10 +159,8 @@ object SchemaUtils:
     jsonOpt.toList.flatMap(extractSchemaReferences)
     
   private def extractSchemaReferences(json: Json): List[String] =
-    // Simple schema reference extraction - can be enhanced
     json.asString.filter(_.startsWith("dtmi:")).toList
 
-// Model analysis utilities  
 object ModelAnalyzer:
   
   def getModelStatistics(model: HtcModel): ModelStatistics =

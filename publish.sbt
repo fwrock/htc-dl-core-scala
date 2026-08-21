@@ -21,23 +21,19 @@ ThisBuild / developers := List(
 )
 
 ThisBuild / licenses := List(
-  "MIT" -> new URL("https://opensource.org/licenses/MIT")
+  "MIT" -> url("https://opensource.org/licenses/MIT")
 )
 
-// Publishing configuration
-publishTo := {
-  val nexus = "https://s01.oss.sonatype.org/"
-  if (isSnapshot.value) Some("snapshots" at nexus + "content/repositories/snapshots")
-  else Some("releases" at nexus + "service/local/staging/deploy/maven2")
-}
-
+// Publishing configuration - Central Publisher Portal
+publishTo := sonatypePublishToBundle.value
 publishMavenStyle := true
 Test / publishArtifact := false
 pomIncludeRepository := { _ => false }
 
-// Sonatype settings
-sonatypeProfileName := "io.github.fwrock"
-sonatypeCredentialHost := "s01.oss.sonatype.org"
+// Sonatype Central Portal settings
+sonatypeCredentialHost := "central.sonatype.com"
+sonatypeRepository := "https://central.sonatype.com/api/v1/publisher"
+sonatypeProfileName := "io.github.fwrock" // Namespace for Central Portal
 
 lazy val root = (project in file("."))
   .settings(

@@ -30,7 +30,7 @@ ask_done() {
         read -p "  Concluído? (y/n/help): " yn
         case $yn in
             [Yy]* ) 
-                echo -e "${GREEN}  ✅ Concluído!${NC}\n"
+                echo -e "${GREEN}Concluído!${NC}\n"
                 return 0
                 ;;
             [Nn]* ) 
@@ -94,8 +94,8 @@ if ! ask_done \
     exit 1
 fi
 
-echo -e "${GREEN}✅ Setup inicial completo! Aguarde aprovação do Sonatype.${NC}\n"
-echo -e "${YELLOW}⏸  Pause aqui. Volte quando receber aprovação (email).${NC}\n"
+echo -e "${GREEN}Setup inicial completo! Aguarde aprovação do Sonatype.${NC}\n"
+echo -e "${YELLOW}Pause aqui. Volte quando receber aprovação (email).${NC}\n"
 
 read -p "Pressione ENTER quando o ticket for APROVADO..."
 
@@ -106,7 +106,7 @@ echo -e "\n${BLUE}═══ FASE 2: Configuração (após aprovação) ═══
 # ============================================================
 
 if ! ask_done \
-    "4️⃣  Verificar/Instalar GPG" \
+    "4️⃣erificar/Instalar GPG" \
     "Execute: gpg --version
     
     Se não tiver:
@@ -145,7 +145,7 @@ echo -e "\n${BLUE}Publicando sua chave GPG em servidores públicos...${NC}"
 gpg --keyserver keyserver.ubuntu.com --send-keys "$GPG_KEY_ID" || true
 gpg --keyserver keys.openpgp.org --send-keys "$GPG_KEY_ID" || true
 gpg --keyserver pgp.mit.edu --send-keys "$GPG_KEY_ID" || true
-echo -e "${GREEN}✅ Chave publicada!${NC}\n"
+echo -e "${GREEN}Chave publicada!${NC}\n"
 
 # ============================================================
 # FASE 3: Credenciais SBT
@@ -189,7 +189,7 @@ if [ "$RUN_PUBLISH" = "y" ]; then
     cd /home/dean/PhD/htc-dl
     sbt publishSigned
     
-    echo -e "\n${GREEN}✅ Artefatos enviados para Sonatype staging!${NC}\n"
+    echo -e "\n${GREEN}Artefatos enviados para Sonatype staging!${NC}\n"
 else
     echo -e "${YELLOW}Execute manualmente: cd /home/dean/PhD/htc-dl && sbt publishSigned${NC}\n"
 fi
@@ -233,7 +233,7 @@ echo -e "  Maven Central: 10-30 minutos"
 echo -e "  Scaladex: 2-24 horas\n"
 
 if ! ask_done \
-    "🔟 Verificar no Maven Central" \
+    "Verificar no Maven Central" \
     "Após 10-30 minutos, acesse:
     https://search.maven.org/artifact/io.github.fwrock/htc-dl_3/0.1.0/jar
     
@@ -262,7 +262,7 @@ fi
 
 echo -e "\n${GREEN}╔════════════════════════════════════════════╗${NC}"
 echo -e "${GREEN}║                                            ║${NC}"
-echo -e "${GREEN}║   🎉  PARABÉNS! Publicação Completa!  🎉   ║${NC}"
+echo -e "${GREEN}║    Publicação Completa!   ║${NC}"
 echo -e "${GREEN}║                                            ║${NC}"
 echo -e "${GREEN}╚════════════════════════════════════════════╝${NC}\n"
 
@@ -282,5 +282,3 @@ echo -e "  2. ./release.sh"
 echo -e "  3. Close + Release no Sonatype"
 echo -e "  4. Aguardar sync (mais rápido que a primeira vez!)"
 echo -e "\n"
-
-echo -e "${GREEN}🚀 Sua biblioteca é agora parte do ecossistema Scala! 🚀${NC}\n"

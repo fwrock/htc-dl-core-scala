@@ -3,7 +3,6 @@ package com.htc.dtl.model
 import io.circe.*
 import io.circe.generic.semiauto.*
 
-// Core types and enums
 enum IntentType:
   case Control, Query, Monitor
 
@@ -13,13 +12,11 @@ enum ExecutionMode:
 enum EmissionType:
   case Periodic, OnChange, OnDemand
 
-// Version info
 case class VersionInfo(
   version: String,
   changeLog: Option[String] = None
 )
 
-// Schema definitions
 case class SchemaField(
   name: String,
   schema: Json,
@@ -32,7 +29,6 @@ case class ObjectSchema(
   fields: List[SchemaField]
 )
 
-// Emission profiles for telemetry
 case class EmissionProfile(
   `type`: EmissionType,
   rate: Option[Double] = None,
@@ -40,7 +36,6 @@ case class EmissionProfile(
   tolerance: Option[Double] = None
 )
 
-// Properties (state)
 case class Property(
   name: String,
   schema: Json,
@@ -49,7 +44,6 @@ case class Property(
   semanticId: Option[String] = None
 )
 
-// Telemetry (data streams)
 case class Telemetry(
   name: String,
   schema: Json,
@@ -57,13 +51,11 @@ case class Telemetry(
   emissionProfile: Option[EmissionProfile] = None
 )
 
-// Command completion events
 case class CompletionEvents(
   success: Option[String] = None,
   failure: Option[String] = None
 )
 
-// Commands (actions)
 case class Command(
   name: String,
   intent: Option[IntentType] = None,
@@ -73,20 +65,17 @@ case class Command(
   completionEvents: Option[CompletionEvents] = None
 )
 
-// Events (notifications)
 case class Event(
   name: String,
   payloadSchema: Option[Json] = None
 )
 
-// Relationships
 case class Relationship(
   `@type`: String,
   name: String,
   target: String
 )
 
-// State machine components
 case class State(
   name: String
 )
@@ -116,7 +105,6 @@ case class StateMachine(
   transitions: List[Transition]
 )
 
-// Physics
 case class Dimensions(
   length: Double,
   width: Double,
@@ -134,14 +122,12 @@ case class Physics(
   dimensions: Option[Dimensions] = None
 )
 
-// Rules
 case class Rule(
   name: String,
   condition: String,
   action: Action
 )
 
-// AI Models and Goals
 case class Goal(
   name: String,
   priority: Double
@@ -155,7 +141,6 @@ case class AiModel(
   outputSchema: Option[String] = None
 )
 
-// Main HTC Model
 case class HtcModel(
   `@context`: String,
   `@id`: String,
@@ -176,7 +161,6 @@ case class HtcModel(
   aiModels: Option[List[AiModel]] = None
 )
 
-// Circe codecs
 object HtcModel:
   given Decoder[IntentType] = Decoder.decodeString.emap {
     case "control" => Right(IntentType.Control)

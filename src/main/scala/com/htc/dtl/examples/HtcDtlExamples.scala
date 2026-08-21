@@ -16,7 +16,6 @@ import io.circe.Json
  */
 object HtcDtlExamples:
 
-  // Exemplo 1: Carregando e validando um modelo existente
   def loadAndValidateModel(): Unit =
     println("=== Exemplo 1: Carregando modelo do carro ===")
     
@@ -24,11 +23,11 @@ object HtcDtlExamples:
     
     result match
       case Right(model) =>
-        println(s"✅ Modelo '${model.displayName}' carregado com sucesso!")
+        println(s"Modelo '${model.displayName}' carregado com sucesso!")
         
         // Analisar o modelo
         val stats = HtcDtl.analyze(model)
-        println(s"📊 Estatísticas:")
+        println(s"Estatísticas:")
         println(s"   - Propriedades: ${stats.propertyCount}")
         println(s"   - Telemetrias: ${stats.telemetryCount}")
         println(s"   - Comandos: ${stats.commandCount}")
@@ -39,12 +38,12 @@ object HtcDtlExamples:
         // Verificar elementos não utilizados
         val unused = HtcDtl.findUnused(model)
         if unused.unusedEvents.nonEmpty then
-          println(s"⚠️  Eventos não utilizados: ${unused.unusedEvents.mkString(", ")}")
+          println(s"Eventos não utilizados: ${unused.unusedEvents.mkString(", ")}")
         else
-          println("✅ Todos os eventos estão sendo utilizados")
+          println("Todos os eventos estão sendo utilizados")
           
       case Left(error) =>
-        println(s"❌ Erro ao carregar modelo:")
+        println(s"Erro ao carregar modelo:")
         println(ErrorFormatter.formatParseError(error))
 
   // Exemplo 2: Criando um modelo de drone programaticamente
@@ -171,12 +170,12 @@ object HtcDtlExamples:
     // Validar o modelo criado
     HtcDtl.validate(droneModel) match
       case Right(validModel) =>
-        println("✅ Modelo de drone criado e validado com sucesso!")
+        println("Modelo de drone criado e validado com sucesso!")
         val stats = HtcDtl.analyze(validModel)
         println(s"📊 Modelo possui ${stats.stateCount} estados e ${stats.transitionCount} transições")
         validModel
       case Left(errors) =>
-        println("❌ Erros de validação encontrados:")
+        println("Erros de validação encontrados:")
         errors.foreach(error => println(s"   - ${ErrorFormatter.formatValidationError(error)}"))
         throw new RuntimeException("Modelo inválido")
 
@@ -189,21 +188,21 @@ object HtcDtlExamples:
     val events = model.events.getOrElse(List.empty)
     val stateMachine = model.stateMachine
     
-    println(s"🎮 Comandos disponíveis para simulação:")
+    println(s"Comandos disponíveis para simulação:")
     commands.foreach { cmd =>
       val mode = cmd.executionMode.getOrElse(ExecutionMode.Sync)
       val intent = cmd.intent.getOrElse(IntentType.Control)
       println(s"   - ${cmd.name} (${intent}, ${mode})")
     }
     
-    println(s"📡 Eventos que o simulador deve monitorar:")
+    println(s"Eventos que o simulador deve monitorar:")
     events.foreach(event => println(s"   - ${event.name}"))
     
     stateMachine.foreach { sm =>
-      println(s"🔄 Estados da máquina de estado:")
+      println(s"Estados da máquina de estado:")
       sm.states.foreach(state => println(s"   - ${state.name}"))
       
-      println(s"🔀 Transições implementadas:")
+      println(s"Transições implementadas:")
       sm.transitions.foreach { transition =>
         val trigger = transition.trigger.command
           .map(cmd => s"comando: $cmd")
@@ -231,7 +230,7 @@ object HtcDtlExamples:
         val carStats = HtcDtl.analyze(carModel)
         val sensorStats = HtcDtl.analyze(simpleModel)
         
-        println("📊 Comparação de complexidade:")
+        println("Comparação de complexidade:")
         println(f"${"Modelo"}%-20s ${"Comandos"}%-10s ${"Estados"}%-10s ${"Regras"}%-10s ${"Complexidade"}%-15s")
         println("-" * 70)
         
@@ -242,7 +241,7 @@ object HtcDtlExamples:
         println(f"${simpleModel.displayName}%-20s ${sensorStats.commandCount}%-10s ${sensorStats.stateCount}%-10s ${sensorStats.ruleCount}%-10s $sensorComplexity%-15s")
         
       case Left(error) =>
-        println("❌ Não foi possível carregar o modelo do carro para comparação")
+        println("Não foi possível carregar o modelo do carro para comparação")
 
   // Exemplo 5: Serialização e persistência
   def demonstrateSerialization(model: HtcModel): Unit =
@@ -250,37 +249,37 @@ object HtcDtlExamples:
     
     // Serializar para JSON
     val json = HtcDtl.toJson(model)
-    println(s"📄 Modelo serializado (${json.length} caracteres)")
+    println(s"Modelo serializado (${json.length} caracteres)")
     
     // Simular salvamento e recarregamento
     val tempFile = "temp-model.htcdl.json"
     ModelSerializer.writeToFile(model, tempFile) match
       case scala.util.Success(_) =>
-        println(s"💾 Modelo salvo em: $tempFile")
+        println(s"Modelo salvo em: $tempFile")
         
         // Recarregar e validar
         HtcDtl.parseFile(tempFile) match
           case Right(reloadedModel) =>
-            println("✅ Modelo recarregado e validado com sucesso!")
+            println("Modelo recarregado e validado com sucesso!")
             
             // Verificar se são equivalentes
             val originalStats = HtcDtl.analyze(model)
             val reloadedStats = HtcDtl.analyze(reloadedModel)
             
             if originalStats == reloadedStats then
-              println("✅ Modelos são equivalentes após serialização/deserialização")
+              println("Modelos são equivalentes após serialização/deserialização")
             else
-              println("⚠️  Diferenças detectadas após serialização")
+              println("Diferenças detectadas após serialização")
               
           case Left(error) =>
-            println(s"❌ Erro ao recarregar modelo: $error")
+            println(s"Erro ao recarregar modelo: $error")
             
       case scala.util.Failure(exception) =>
-        println(s"❌ Erro ao salvar modelo: ${exception.getMessage}")
+        println(s"Erro ao salvar modelo: ${exception.getMessage}")
 
   // Executar todos os exemplos
   def runExamples(): Unit =
-    println("🚀 HTC Digital Twin Language - Exemplos de Uso")
+    println("HTC Digital Twin Language - Exemplos de Uso")
     println("=" * 50)
     
     try
@@ -299,11 +298,11 @@ object HtcDtlExamples:
       // Exemplo 5: Serialização
       demonstrateSerialization(droneModel)
       
-      println("\n🎉 Todos os exemplos executados com sucesso!")
+      println("\nTodos os exemplos executados com sucesso!")
       
     catch
       case ex: Exception =>
-        println(s"\n💥 Erro durante execução: ${ex.getMessage}")
+        println(s"\nErro durante execução: ${ex.getMessage}")
         ex.printStackTrace()
 
   def main(args: Array[String]): Unit = runExamples()

@@ -20,39 +20,39 @@ echo ""
 
 # 1. Workflow exists
 if [ -f ".github/workflows/publish-maven.yml" ]; then
-    status[workflow]="${GREEN}✅ Habilitado${NC}"
+    status[workflow]="${GREEN}Habilitado${NC}"
 elif [ -f ".github/workflows/publish-maven.yml.disabled" ]; then
-    status[workflow]="${YELLOW}⏸️  Desabilitado (.disabled)${NC}"
+    status[workflow]="${YELLOW}Desabilitado (.disabled)${NC}"
 else
-    status[workflow]="${RED}❌ Não encontrado${NC}"
+    status[workflow]="${RED}Não encontrado${NC}"
 fi
 
 # 2. Check if GPG key exists locally
 if gpg --list-secret-keys 2>/dev/null | grep -q "sec"; then
-    status[gpg]="${GREEN}✅ Chave GPG encontrada${NC}"
+    status[gpg]="${GREEN}Chave GPG encontrada${NC}"
 else
-    status[gpg]="${YELLOW}⚠️  Nenhuma chave GPG encontrada${NC}"
+    status[gpg]="${YELLOW}Nenhuma chave GPG encontrada${NC}"
 fi
 
 # 3. Check sonatype.sbt
 if [ -f "$HOME/.sbt/1.0/sonatype.sbt" ]; then
-    status[sonatype_sbt]="${GREEN}✅ Arquivo configurado${NC}"
+    status[sonatype_sbt]="${GREEN}Arquivo configurado${NC}"
 else
-    status[sonatype_sbt]="${YELLOW}⚠️  Não encontrado${NC}"
+    status[sonatype_sbt]="${YELLOW}Não encontrado${NC}"
 fi
 
 # 4. Check credentials.sbt
 if [ -f "$HOME/.sbt/1.0/credentials.sbt" ]; then
-    status[credentials]="${GREEN}✅ Credenciais configuradas${NC}"
+    status[credentials]="${GREEN}Credenciais configuradas${NC}"
 else
-    status[credentials]="${YELLOW}⚠️  Não encontrado${NC}"
+    status[credentials]="${YELLOW}Não encontrado${NC}"
 fi
 
 # 5. Check build.sbt configuration
 if grep -q "sonatypeProjectHosting" build.sbt 2>/dev/null; then
-    status[build_sbt]="${GREEN}✅ build.sbt configurado${NC}"
+    status[build_sbt]="${GREEN}build.sbt configurado${NC}"
 else
-    status[build_sbt]="${RED}❌ build.sbt precisa configuração${NC}"
+    status[build_sbt]="${RED}build.sbt precisa configuração${NC}"
 fi
 
 echo "═══════════════════════════════════════════════════════════════════════"
@@ -67,7 +67,7 @@ echo -e "5. build.sbt (Sonatype config):    ${status[build_sbt]}"
 echo ""
 
 echo "═══════════════════════════════════════════════════════════════════════"
-echo "  ✅ CHECKLIST PRÉ-REQUISITOS"
+echo "  CHECKLIST PRÉ-REQUISITOS"
 echo "═══════════════════════════════════════════════════════════════════════"
 echo ""
 echo "Antes de habilitar o workflow de publicação automática:"
@@ -82,7 +82,7 @@ echo "  [ ] 3. Chave GPG publicada"
 echo "          gpg --keyserver keyserver.ubuntu.com --send-keys KEY_ID"
 echo ""
 echo "  [ ] 4. Arquivo ~/.sbt/1.0/sonatype.sbt configurado"
-echo "          Veja: SCALADEX_PUBLISHING.md"
+echo "          Veja: docs/SCALADEX_PUBLISHING.md"
 echo ""
 echo "  [ ] 5. Testado localmente com sucesso"
 echo "          sbt publishLocal"
@@ -101,10 +101,10 @@ echo "════════════════════════�
 echo ""
 
 if [ -f ".github/workflows/publish-maven.yml.disabled" ]; then
-    echo "${YELLOW}📝 SITUAÇÃO ATUAL:${NC}"
+    echo "${YELLOW}SITUAÇÃO ATUAL:${NC}"
     echo "   Workflow criado mas DESABILITADO (arquivo .disabled)"
     echo ""
-    echo "${GREEN}🎯 OPÇÕES:${NC}"
+    echo "${GREEN}OPÇÕES:${NC}"
     echo ""
     echo "   ${YELLOW}Opção A:${NC} Continuar com releases apenas no GitHub (atual)"
     echo "   ➜ Não fazer nada"
@@ -127,7 +127,7 @@ if [ -f ".github/workflows/publish-maven.yml.disabled" ]; then
     echo "   ➜ Resultado: Maven Central + Scaladex + GitHub Release"
     echo ""
 elif [ -f ".github/workflows/publish-maven.yml" ]; then
-    echo "${GREEN}✅ Workflow HABILITADO!${NC}"
+    echo "${GREEN}Workflow HABILITADO!${NC}"
     echo ""
     echo "Para publicar:"
     echo "  git tag v0.1.0"
@@ -139,14 +139,3 @@ elif [ -f ".github/workflows/publish-maven.yml" ]; then
     echo "  ✓ GitHub Release (imediato)"
     echo ""
 fi
-
-echo "═══════════════════════════════════════════════════════════════════════"
-echo "  📚 DOCUMENTAÇÃO"
-echo "═══════════════════════════════════════════════════════════════════════"
-echo ""
-echo "  📖 Guia Workflows:            WORKFLOWS_GUIDE.md"
-echo "  📖 Guia Scaladex/Maven:       SCALADEX_PUBLISHING.md"
-echo "  📖 Comandos SBT:              SBT_COMMANDS.md"
-echo "  📖 Opções de Publicação:      PUBLISHING_OPTIONS.md"
-echo ""
-echo "═══════════════════════════════════════════════════════════════════════"
